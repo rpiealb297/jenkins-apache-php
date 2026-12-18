@@ -1,0 +1,33 @@
+services:
+
+  jenkins:
+    build: ./jenkins
+    container_name: jenkins
+    restart: always
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - web_data:/deploy
+    networks:
+      - red_despliegue
+
+  apache:
+    build: ./apache
+    container_name: apache-php
+    restart: always
+    ports:
+      - "8081:80"
+    volumes:
+      - web_data:/var/www/html:ro
+    networks:
+      - red_despliegue
+
+volumes:
+  jenkins_home:
+  web_data:
+
+networks:
+  red_despliegue:
+    driver: bridge
